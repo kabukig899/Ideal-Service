@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ideal Service</title>
+
+<!-- Author: Bekzat -->
+<!-- Custom handcrafted code by Bekzat -->
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+:root{
+  --bg:#0e1117;
+  --card:#161b22;
+  --line:#232a35;
+  --text:#e6edf3;
+  --muted:#9da7b3;
+  --accent:#2f81f7;
+  --accent2:#00d4ff;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ===== SNOW ===== */
+.snow{
+  position:fixed;
+  top:-50px;
+  font-size:18px;
+  pointer-events:none;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  position:fixed;
+  left:0;top:0;bottom:0;
+  width:220px;
+  background:#0b0f14;
+  border-right:1px solid var(--line);
+  padding:20px;
+}
+.sidebar h2{
+  color:var(--accent);
+  font-size:18px;
+  margin-bottom:20px;
+}
+.sidebar a{
+  display:block;
+  color:var(--text);
+  text-decoration:none;
+  padding:10px 0;
+  border-bottom:1px dashed var(--line);
+  font-size:14px;
+}
+.sidebar a:hover{color:var(--accent2)}
+
+/* ===== MAIN ===== */
+main{
+  margin-left:240px;
+  padding:30px;
+}
+
+/* ===== HERO ===== */
+.hero{
+  background:linear-gradient(145deg,#0f1520,#0b0f14);
+  border:1px solid var(--line);
+  padding:40px;
+}
+.hero h1{
+  font-size:36px;
+  margin-bottom:10px;
+}
+.hero span{color:var(--accent)}
+.hero p{
+  color:var(--muted);
+  max-width:700px;
+}
+.hero button{
+  margin-top:15px;
+  padding:12px 22px;
+  background:var(--accent);
+  border:none;
+  cursor:pointer;
+}
+
+/* ===== SECTION ===== */
+section{
+  margin-top:40px;
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:30px;
+}
+section h2{
+  margin-bottom:15px;
+  font-size:26px;
+  color:var(--accent2);
+}
+
+/* ===== GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:15px;
+}
+
+.card{
+  border:1px solid var(--line);
+  padding:15px;
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:var(--accent);
+}
+
+/* ===== IMAGE ===== */
+.image-box img{
+  width:100%;
+  cursor:pointer;
+  transition:.5s;
+}
+.image-box img.active{
+  transform:scale(1.1) rotate(1deg);
+  box-shadow:0 0 40px rgba(47,129,247,.6);
+}
+
+/* ===== FORM ===== */
+form input,form textarea{
+  width:100%;
+  margin-bottom:10px;
+  padding:10px;
+  background:#0b0f14;
+  border:1px solid var(--line);
+  color:var(--text);
+}
+form button{
+  width:100%;
+  padding:12px;
+  background:var(--accent);
+  border:none;
+}
+
+#musicBtn{
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  z-index:999;
+  background:#2f81f7;
+  color:white;
+  padding:12px 14px;
+  border-radius:50%;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(47,129,247,.5);
+  transition:.3s;
+}
+#musicBtn:hover{
+  transform:scale(1.1);
+}
+
+
+/* ===== SCROLL ===== */
+.scroll-btn{
+  position:fixed;
+  right:20px;
+  padding:12px 16px;
+  background:var(--accent);
+  cursor:pointer;
+}
+#down{bottom:20px}
+#up{bottom:70px;display:none}
+
+/* ===== FOOTER ===== */
+footer{
+  margin:40px 0;
+  padding:30px;
+  background:#0b0f14;
+  border:1px solid var(--line);
+  font-size:14px;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="Sound_05205.mp3" type="audio/mpeg">
+</audio>
+<div id="musicBtn">НАЖМИ ТУТ🎁</div>
+
+<!-- Snow -->
+<script>
+const emojis=["❄️","☃️","🎁","🤶","🛷"];
+for(let i=0;i<4;i++){
+  const s=document.createElement("div");
+  s.className="snow";
+  s.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=2+Math.random()*4+"s";
+  s.style.opacity = 0.3;
+  s.style.fontSize=14+Math.random()*24+"px";
+  document.body.appendChild(s);
+}
+</script>
+
+<div class="sidebar">
+  <h2>Ideal Service №1</h2>
+  <a href="#hero">Главная</a>
+  <a href="#services">Услуги</a>
+  <a href="#process">Процесс</a>
+  <a href="#image">Изображение</a>
+  <a href="#form">Запись</a>
+  <a href="#contacts">Контакты</a>
+</div>
+
+<main>
+
+<div id="hero" class="hero">
+  <h1><span>Ideal Service</span> вас приветствует</h1>
+  <p>Инженерный сервисный центр по ремонту, восстановлению и обслуживанию мобильных устройств. Плотный, профессиональный подход без шаблонов.</p>
+  <button onclick="scrollToBottom()">Записаться</button>
+</div>
+
+<section id="services">
+<h2>Услуги</h2>
+<div class="grid">
+  <div class="card">Разблокировка iCloud / Google</div>
+  <div class="card">Замена экранов</div>
+  <div class="card">Замена аккумуляторов</div>
+  <div class="card">Пайка плат</div>
+  <div class="card">Восстановление после воды</div>
+  <div class="card">Прошивка и восстановление ПО</div>
+</div>
+</section>
+
+<section id="process">
+<h2>Как мы работаем</h2>
+<div class="grid">
+  <div class="card">Диагностика</div>
+  <div class="card">Согласование</div>
+  <div class="card">Ремонт</div>
+  <div class="card">Тестирование</div>
+</div>
+</section>
+
+<section id="image" class="image-box">
+<h2>Интерактивное изображение</h2>
+<img 
+  src="https://cdn.discordapp.com/attachments/1266472034733522980/1450212646124257403/ChatGPT.png?ex=6941b746&is=694065c6&hm=e845d67ede1a9ec02eaf36d2a8fb4313f92c1214c67a46a6758f17ff4b5e5976&"
+  alt="Интерактивное изображение сервиса"
+  onclick="this.classList.toggle('active')"
+
+  <p style="color:var(--muted)"> 
+   Нажмите на изображение — сработает анимация
+ </p>
+</section>
+
+<section id="form">
+<h2>Запись на ремонт</h2>
+<form onsubmit="send(event)">
+<input placeholder="Имя" required>
+<input placeholder="Телефон" required>
+<input placeholder="Модель устройства" required>
+<textarea placeholder="Описание проблемы" required></textarea>
+<button>Отправить заявку</button>
+</form>
+</section>
+
+<section id="contacts">
+<h2>Контакты</h2>
+<p>Телефон: +7 777 777 77 77</p>
+<p>WhatsApp: +7 777 777 77 77</p>
+<p>График: ежедневно 9:30–19:00</p>
+</section>
+
+<footer>
+By Bekzat · Самописный код — Бекзат · Авторский проект Бекзата<br><br>
+Этот сайт разработан вручную без конструкторов и шаблонов.
+Автор: Бекзат. Самописный код, продуманная архитектура и ориентация на качество и надёжность.
+</footer>
+
+</main>
+
+<div id="down" class="scroll-btn" onclick="scrollToBottom()">⬇</div>
+<div id="up" class="scroll-btn" onclick="scrollToTop()">⬆</div>
+
+<script>
+function scrollToBottom(){
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})
+}
+function scrollToTop(){
+  window.scrollTo({top:0,behavior:"smooth"})
+}
+window.addEventListener("scroll",()=>{
+  document.getElementById("up").style.display =
+    window.scrollY>400?"block":"none";
+});
+function send(e){
+  e.preventDefault();
+  alert("Запрос отправлен");
+}
+
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+let playing = false;
+
+btn.onclick = () => {
+  if(!playing){
+    music.volume = 0.15;   // 🔉 громкость (0.0 – 1.0)
+    music.play();
+    btn.textContent = "🔇";
+    playing = true;
+  } else {
+    music.pause();
+    btn.textContent = "🔊🎅";
+    playing = false;
+  }
+};
+
+
+</script>
+
+</body>
+</html>
